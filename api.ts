@@ -1356,6 +1356,23 @@ export interface RunnerResourceSizing {
     'limits': ResourceSizeInfo;
 }
 /**
+ * Metadata for a runner result file
+ */
+export interface RunnerResultMetadata {
+    /**
+     * the result filename
+     */
+    'name': string;
+    /**
+     * the result file size in bytes
+     */
+    'size': number;
+    /**
+     * The update timestamp in milliseconds since epoch, represented as a string
+     */
+    'updated_date': string;
+}
+/**
  * the Runner Role
  */
 export interface RunnerRole {
@@ -6419,6 +6436,102 @@ export const RunnerApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
+         * Download a specific runner result file by filename.
+         * @summary Download a runner result file
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {string} filename the result filename
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        downloadRunnerResultFile: async (organizationId: string, workspaceId: string, runnerId: string, filename: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'organizationId' is not null or undefined
+            assertParamExists('downloadRunnerResultFile', 'organizationId', organizationId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('downloadRunnerResultFile', 'workspaceId', workspaceId)
+            // verify required parameter 'runnerId' is not null or undefined
+            assertParamExists('downloadRunnerResultFile', 'runnerId', runnerId)
+            // verify required parameter 'filename' is not null or undefined
+            assertParamExists('downloadRunnerResultFile', 'filename', filename)
+            const localVarPath = `/organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/results/{filename}`
+                .replace('{organization_id}', encodeURIComponent(String(organizationId)))
+                .replace('{workspace_id}', encodeURIComponent(String(workspaceId)))
+                .replace('{runner_id}', encodeURIComponent(String(runnerId)))
+                .replace('{filename}', encodeURIComponent(String(filename)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication oAuth2AuthCode required
+            // oauth required
+            await setOAuthToObject(localVarHeaderParameter, "oAuth2AuthCode", [], configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/octet-stream';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Download all runner result files as a ZIP archive.
+         * @summary Download runner results archive
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        downloadRunnerResultsArchive: async (organizationId: string, workspaceId: string, runnerId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'organizationId' is not null or undefined
+            assertParamExists('downloadRunnerResultsArchive', 'organizationId', organizationId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('downloadRunnerResultsArchive', 'workspaceId', workspaceId)
+            // verify required parameter 'runnerId' is not null or undefined
+            assertParamExists('downloadRunnerResultsArchive', 'runnerId', runnerId)
+            const localVarPath = `/organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/results/download`
+                .replace('{organization_id}', encodeURIComponent(String(organizationId)))
+                .replace('{workspace_id}', encodeURIComponent(String(workspaceId)))
+                .replace('{runner_id}', encodeURIComponent(String(runnerId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication oAuth2AuthCode required
+            // oauth required
+            await setOAuthToObject(localVarHeaderParameter, "oAuth2AuthCode", [], configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/octet-stream';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Retrieve detailed information about a runner.
          * @summary Get the details of a runner
          * @param {string} organizationId the Organization identifier
@@ -6630,6 +6743,52 @@ export const RunnerApiAxiosParamCreator = function (configuration?: Configuratio
                 .replace('{workspace_id}', encodeURIComponent(String(workspaceId)))
                 .replace('{runner_id}', encodeURIComponent(String(runnerId)))
                 .replace('{role}', encodeURIComponent(String(role)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication oAuth2AuthCode required
+            // oauth required
+            await setOAuthToObject(localVarHeaderParameter, "oAuth2AuthCode", [], configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json,application/yaml';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieve the list of available result files for a runner.
+         * @summary List runner result files metadata
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listRunnerResults: async (organizationId: string, workspaceId: string, runnerId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'organizationId' is not null or undefined
+            assertParamExists('listRunnerResults', 'organizationId', organizationId)
+            // verify required parameter 'workspaceId' is not null or undefined
+            assertParamExists('listRunnerResults', 'workspaceId', workspaceId)
+            // verify required parameter 'runnerId' is not null or undefined
+            assertParamExists('listRunnerResults', 'runnerId', runnerId)
+            const localVarPath = `/organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/results`
+                .replace('{organization_id}', encodeURIComponent(String(organizationId)))
+                .replace('{workspace_id}', encodeURIComponent(String(workspaceId)))
+                .replace('{runner_id}', encodeURIComponent(String(runnerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -7074,6 +7233,37 @@ export const RunnerApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Download a specific runner result file by filename.
+         * @summary Download a runner result file
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {string} filename the result filename
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async downloadRunnerResultFile(organizationId: string, workspaceId: string, runnerId: string, filename: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.downloadRunnerResultFile(organizationId, workspaceId, runnerId, filename, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RunnerApi.downloadRunnerResultFile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Download all runner result files as a ZIP archive.
+         * @summary Download runner results archive
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async downloadRunnerResultsArchive(organizationId: string, workspaceId: string, runnerId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.downloadRunnerResultsArchive(organizationId, workspaceId, runnerId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RunnerApi.downloadRunnerResultsArchive']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Retrieve detailed information about a runner.
          * @summary Get the details of a runner
          * @param {string} organizationId the Organization identifier
@@ -7148,6 +7338,21 @@ export const RunnerApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listRunnerPermissions(organizationId, workspaceId, runnerId, role, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RunnerApi.listRunnerPermissions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieve the list of available result files for a runner.
+         * @summary List runner result files metadata
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listRunnerResults(organizationId: string, workspaceId: string, runnerId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<RunnerResultMetadata>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listRunnerResults(organizationId, workspaceId, runnerId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RunnerApi.listRunnerResults']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -7320,6 +7525,31 @@ export const RunnerApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.deleteRunnerAccessControl(organizationId, workspaceId, runnerId, identityId, options).then((request) => request(axios, basePath));
         },
         /**
+         * Download a specific runner result file by filename.
+         * @summary Download a runner result file
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {string} filename the result filename
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        downloadRunnerResultFile(organizationId: string, workspaceId: string, runnerId: string, filename: string, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.downloadRunnerResultFile(organizationId, workspaceId, runnerId, filename, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Download all runner result files as a ZIP archive.
+         * @summary Download runner results archive
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        downloadRunnerResultsArchive(organizationId: string, workspaceId: string, runnerId: string, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.downloadRunnerResultsArchive(organizationId, workspaceId, runnerId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Retrieve detailed information about a runner.
          * @summary Get the details of a runner
          * @param {string} organizationId the Organization identifier
@@ -7380,6 +7610,18 @@ export const RunnerApiFactory = function (configuration?: Configuration, basePat
          */
         listRunnerPermissions(organizationId: string, workspaceId: string, runnerId: string, role: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<string>> {
             return localVarFp.listRunnerPermissions(organizationId, workspaceId, runnerId, role, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieve the list of available result files for a runner.
+         * @summary List runner result files metadata
+         * @param {string} organizationId the Organization identifier
+         * @param {string} workspaceId the Workspace identifier
+         * @param {string} runnerId the Runner identifier
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listRunnerResults(organizationId: string, workspaceId: string, runnerId: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<RunnerResultMetadata>> {
+            return localVarFp.listRunnerResults(organizationId, workspaceId, runnerId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -7532,6 +7774,33 @@ export class RunnerApi extends BaseAPI {
     }
 
     /**
+     * Download a specific runner result file by filename.
+     * @summary Download a runner result file
+     * @param {string} organizationId the Organization identifier
+     * @param {string} workspaceId the Workspace identifier
+     * @param {string} runnerId the Runner identifier
+     * @param {string} filename the result filename
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public downloadRunnerResultFile(organizationId: string, workspaceId: string, runnerId: string, filename: string, options?: RawAxiosRequestConfig) {
+        return RunnerApiFp(this.configuration).downloadRunnerResultFile(organizationId, workspaceId, runnerId, filename, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Download all runner result files as a ZIP archive.
+     * @summary Download runner results archive
+     * @param {string} organizationId the Organization identifier
+     * @param {string} workspaceId the Workspace identifier
+     * @param {string} runnerId the Runner identifier
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public downloadRunnerResultsArchive(organizationId: string, workspaceId: string, runnerId: string, options?: RawAxiosRequestConfig) {
+        return RunnerApiFp(this.configuration).downloadRunnerResultsArchive(organizationId, workspaceId, runnerId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Retrieve detailed information about a runner.
      * @summary Get the details of a runner
      * @param {string} organizationId the Organization identifier
@@ -7596,6 +7865,19 @@ export class RunnerApi extends BaseAPI {
      */
     public listRunnerPermissions(organizationId: string, workspaceId: string, runnerId: string, role: string, options?: RawAxiosRequestConfig) {
         return RunnerApiFp(this.configuration).listRunnerPermissions(organizationId, workspaceId, runnerId, role, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve the list of available result files for a runner.
+     * @summary List runner result files metadata
+     * @param {string} organizationId the Organization identifier
+     * @param {string} workspaceId the Workspace identifier
+     * @param {string} runnerId the Runner identifier
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listRunnerResults(organizationId: string, workspaceId: string, runnerId: string, options?: RawAxiosRequestConfig) {
+        return RunnerApiFp(this.configuration).listRunnerResults(organizationId, workspaceId, runnerId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

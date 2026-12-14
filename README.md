@@ -101,11 +101,14 @@ Class | Method | HTTP request | Description
 *RunnerApi* | [**createRunnerAccessControl**](docs/RunnerApi.md#createrunneraccesscontrol) | **POST** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/security/access | Add a control access to the Runner
 *RunnerApi* | [**deleteRunner**](docs/RunnerApi.md#deleterunner) | **DELETE** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id} | Delete a runner
 *RunnerApi* | [**deleteRunnerAccessControl**](docs/RunnerApi.md#deleterunneraccesscontrol) | **DELETE** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/security/access/{identity_id} | Remove the specified access from the given Runner
+*RunnerApi* | [**downloadRunnerResultFile**](docs/RunnerApi.md#downloadrunnerresultfile) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/results/{filename} | Download a runner result file
+*RunnerApi* | [**downloadRunnerResultsArchive**](docs/RunnerApi.md#downloadrunnerresultsarchive) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/results/download | Download runner results archive
 *RunnerApi* | [**getRunner**](docs/RunnerApi.md#getrunner) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id} | Get the details of a runner
 *RunnerApi* | [**getRunnerAccessControl**](docs/RunnerApi.md#getrunneraccesscontrol) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/security/access/{identity_id} | Get a control access for the Runner
 *RunnerApi* | [**getRunnerMembers**](docs/RunnerApi.md#getrunnermembers) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/members | Get the members of a Runner
 *RunnerApi* | [**getRunnerSecurity**](docs/RunnerApi.md#getrunnersecurity) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/security | Get the Runner security information
 *RunnerApi* | [**listRunnerPermissions**](docs/RunnerApi.md#listrunnerpermissions) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/permissions/{role} | Get the Runner permission by given role
+*RunnerApi* | [**listRunnerResults**](docs/RunnerApi.md#listrunnerresults) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/results | List runner result files metadata
 *RunnerApi* | [**listRunnerSecurityUsers**](docs/RunnerApi.md#listrunnersecurityusers) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/security/users | Get the Runner security users list
 *RunnerApi* | [**listRunners**](docs/RunnerApi.md#listrunners) | **GET** /organizations/{organization_id}/workspaces/{workspace_id}/runners | List all Runners
 *RunnerApi* | [**startRun**](docs/RunnerApi.md#startrun) | **POST** /organizations/{organization_id}/workspaces/{workspace_id}/runners/{runner_id}/start | Start a run with runner parameters
@@ -226,6 +229,7 @@ Class | Method | HTTP request | Description
  - [RunnerMemberUser](docs/RunnerMemberUser.md)
  - [RunnerMembers](docs/RunnerMembers.md)
  - [RunnerResourceSizing](docs/RunnerResourceSizing.md)
+ - [RunnerResultMetadata](docs/RunnerResultMetadata.md)
  - [RunnerRole](docs/RunnerRole.md)
  - [RunnerRunTemplateParameterValue](docs/RunnerRunTemplateParameterValue.md)
  - [RunnerSecurity](docs/RunnerSecurity.md)
